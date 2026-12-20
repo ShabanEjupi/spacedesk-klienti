@@ -121,6 +121,7 @@ jobs:
           SPACEDESK_RRENJA: ${{ github.workspace }}
         run: |
           python3 spacecode/marka.py
+          python3 spacecode/remote_brand.py
           echo "── verifikim i pavarur ──"
           grep -n 'APP_NAME: RwLock' libs/hbb_common/src/config.rs
           grep -q 'RwLock::new("SpaceDesk".to_owned())' libs/hbb_common/src/config.rs \
@@ -481,8 +482,8 @@ jobs:
             teksti=$(tesseract pamjet/koka.png - 2>/dev/null | tr -d '\r' | tr -s ' \n' ' ')
             echo "   OCR i kokës: «$teksti»"
             echo "$teksti" > pamjet/koka.txt
-            if ! echo "$teksti" | grep -qi "spacedesk"; then
-              echo "⛔ ① koka nuk lexon «SpaceDesk» — APP_NAME nuk mbërriti te ekrani"
+            if ! echo "$teksti" | grep -Eqi "space[[:space:]]*code[[:space:]]*remote"; then
+              echo "⛔ ① koka nuk lexon «SpaceCode Remote» — APP_NAME nuk mbërriti te ekrani"
               gabime=$((gabime+1))
             fi
             # 🚨 `grep -qi … && { … }` do të kthente 1 te rasti I MIRË (kur

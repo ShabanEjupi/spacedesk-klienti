@@ -139,6 +139,7 @@ jobs:
           SPACEDESK_RRENJA: ${{ github.workspace }}
         run: |
           python3 spacecode/marka.py
+          python3 spacecode/remote_brand.py
           echo "── verifikim i pavarur ──"
           grep -n 'APP_NAME: RwLock' libs/hbb_common/src/config.rs
           grep -q 'RwLock::new("SpaceDesk".to_owned())' libs/hbb_common/src/config.rs \
