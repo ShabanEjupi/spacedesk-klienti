@@ -84,6 +84,7 @@ jobs:
           SPACEDESK_RRENJA: ${{ github.workspace }}
         run: |
           python3 spacecode/marka.py
+          python3 spacecode/ios_privacy.py
           grep -q 'RwLock::new("SpaceDesk".to_owned())' libs/hbb_common/src/config.rs \
             || { echo "⛔ APP_NAME nuk u ngul"; exit 1; }
           grep -q 'RENDEZVOUS_SERVERS: &\[&str\] = &\["desk.spacecode.tech"\]' libs/hbb_common/src/config.rs \
@@ -227,6 +228,7 @@ jobs:
           flutter build ipa --release --build-number="$BN" \
             --export-options-plist="$HOME/export_options.plist"
           ls -la build/ios/ipa/
+          python3 ../spacecode/ios_privacy.py build/ios/ipa/*.ipa
 
       - name: Ngarkimi te TestFlight
         env:
